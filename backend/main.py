@@ -29,6 +29,8 @@ app.add_middleware(
 FAILURE_RATE = 0.3
 
 
+
+
 def _load_medicines():
     with open("data.json") as meds:
         data = json.load(meds)
@@ -39,6 +41,12 @@ def _load_medicines():
 def get_all_meds():
     return {"medicines": _load_medicines()}
 
+# This is where im going to return all the medicines that is in the data.json file.
+# I will use the _load_medicines function to load the medicines from the data.json file and return them as a list.
+# to make sure that i can return the data 
+@app.get("/medicines")
+def get_medicines():
+    return list(_load_medicines())
 
 @app.get("/medicines/unreliable")
 def get_unreliable_meds(response: Response):
