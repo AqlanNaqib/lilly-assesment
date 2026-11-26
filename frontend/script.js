@@ -89,7 +89,7 @@ function renderMedicines(data) {
         row.append(nameCell, priceCell);
         tbody.appendChild(row);
     });
-
+    // append body to table and replace the result alement with new table
     table.appendChild(tbody);
     resultsEl.replaceChildren(table);
 }
